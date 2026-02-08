@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Для Машеньки</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+    body {
+      background: #0f0f14;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ЗАГРУЗОЧНЫЙ ЭКРАН */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: #0f0f14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .heart {
+      width: 40px;
+      height: 40px;
+      background: #ff4d6d;
+      position: relative;
+      transform: rotate(45deg);
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -20px; }
+    .heart::after { top: -20px; }
+
+    @keyframes pulse {
+      0% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(45deg) scale(1.2); }
+      100% { transform: rotate(45deg) scale(1); }
+    }
+
+    /* ЭФФЕКТ ЧАСТИЦ */
+    .particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      to { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    .gallery {
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 20px 80px;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .gallery img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 18px;
+      scroll-snap-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:active { transform: scale(0.98); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЗАГРУЗОЧНЫЙ ЭКРАН -->
+  <div class="loader" id="loader">
+    <div class="heart"></div>
+  </div>
+
+  <!-- ЧАСТИЦЫ -->
+  <div class="particles" id="particles"></div>
+
+  <!-- КОНТЕНТ -->
+  <div class="content">
+    <div class="hero">
+      <h1>Машенька, я тебя очень люблю!</h1>
+      <div class="subtitle">листай фото ниже</div>
+    </div>
+
+    <div class="gallery">
+      <img src="photo1.jpg" alt="">
+      <img src="photo2.jpg" alt="">
+      <img src="photo3.jpg" alt="">
+      <img src="photo4.jpg" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Скрыть загрузочный экран
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1200);
+    });
+
+    // Генерация частиц
+    const particles = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      p.style.animationDuration = 6 + Math.random() * 6 + 's';
+      particles.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
